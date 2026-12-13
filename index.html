@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>mpv-web — mpv-like local media player</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>▶</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage" class="stage" aria-label="Player stage">
+    <video id="video" playsinline></video>
+
+    <div id="osd" class="osd" aria-live="polite"></div>
+
+    <div id="console-line" class="console-line">no file</div>
+
+    <div id="help" class="help hidden">
+      <h2>keybindings</h2>
+      <table>
+        <tr><td>SPACE, p</td><td>pause</td></tr>
+        <tr><td>← / →</td><td>seek −5s / +5s</td></tr>
+        <tr><td>↓ / ↑</td><td>seek −60s / +60s</td></tr>
+        <tr><td>9, /, wheel↓</td><td>volume −5</td></tr>
+        <tr><td>0, *, wheel↑</td><td>volume +5</td></tr>
+        <tr><td>m</td><td>mute</td></tr>
+        <tr><td>[ / ]</td><td>slower / faster (×0.1)</td></tr>
+        <tr><td>BACKSPACE</td><td>reset speed</td></tr>
+        <tr><td>&lt; / &gt;</td><td>prev / next in playlist</td></tr>
+        <tr><td>l</td><td>cycle loop: off → file → playlist</td></tr>
+        <tr><td>s</td><td>screenshot (video)</td></tr>
+        <tr><td>o</td><td>cycle time display: total → remaining → off</td></tr>
+        <tr><td>g</td><td>toggle playlist</td></tr>
+        <tr><td>O</td><td>open local files</td></tr>
+        <tr><td>f</td><td>fullscreen</td></tr>
+        <tr><td>h, ?</td><td>toggle this help</td></tr>
+        <tr><td>ESC</td><td>leave fullscreen / close overlays</td></tr>
+      </table>
+    </div>
+
+    <div id="osc" class="osc">
+      <div class="osc-row seek-row">
+        <span id="time-cur" class="time">00:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+        <span id="time-end" class="time">00:00</span>
+      </div>
+      <div class="osc-row main-row">
+        <button id="btn-prev" class="osc-btn" title="prev (<)" aria-label="Previous">⏮</button>
+        <button id="btn-play" class="osc-btn play" title="pause (SPACE)" aria-label="Play/Pause">▶</button>
+        <button id="btn-next" class="osc-btn" title="next (>)" aria-label="Next">⏭</button>
+        <span id="osc-title" class="osc-title"></span>
+        <button id="btn-mute" class="osc-btn" title="mute (m)" aria-label="Mute">🔊</button>
+        <input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume" />
+        <span id="vol-label" class="vol-label">100%</span>
+        <button id="btn-loop" class="osc-btn" title="cycle loop (l)" aria-label="Loop">↻</button>
+        <button id="btn-playlist" class="osc-btn" title="playlist (g)" aria-label="Playlist">☰</button>
+        <button id="btn-help" class="osc-btn" title="help (h)" aria-label="Help">?</button>
+        <button id="btn-fs" class="osc-btn" title="fullscreen (f)" aria-label="Fullscreen">⛶</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="playlist-panel" class="playlist-panel hidden">
+    <div class="pl-head">
+      <span>playlist</span>
+      <span id="pl-count" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="btn-open" class="pl-btn" title="open files (O)">+ open</button>
+      <button id="btn-clear" class="pl-btn" title="clear playlist">× clear</button>
+    </div>
+    <ul id="playlist"></ul>
+    <p id="empty-hint" class="empty-hint">drop media files anywhere, or press O to open</p>
+  </aside>
+
+  <input id="file-input" type="file" accept="audio/*,video/*" multiple hidden />
+  <script src="app.js"></script>
+</body>
+</html>
